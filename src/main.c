@@ -16,7 +16,7 @@
 
 #include "shaders.h"
 
-const unsigned short dspmodule_requiredAPIversion = 4;
+const unsigned short dspmodule_requiredAPIversion = 5;
 
 static GLFWwindow *win;
 #define INITWIDTH 800
@@ -253,4 +253,5 @@ DSPModuleReturnCode dspmodule_process(const DSPLoaderAPI * restrict lapi, DSPMod
     return DSPModuleReturnCode_Continue;
 }
 
-void dspmodule_cleanup(DSPModuleCleanupFunctionOptions * restrict opts) { glfwTerminate(); }
+void dspmodule_cleanup(const DSPLoaderAPI * restrict lapi, DSPModuleCleanupFunctionOptions * restrict opts)
+{ glfwTerminate(); }
